@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Análisis / Reseñas | IndieWorld</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f8f9fa;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .hero {
+      background: url('https://images.unsplash.com/photo-1504805572947-34fad45aed93?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: bold;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+    }
+    .card img {
+      height: 200px;
+      object-fit: cover;
+    }
+    .rating {
+      font-size: 1.2rem;
+      color: #ff3c3c;
+    }
+    .review-meta {
+      font-size: 0.9rem;
+      color: #777;
+    }
+    iframe {
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">IndieWorld</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="noticias.html">Noticias</a></li>
+          <li class="nav-item"><a class="nav-link active" href="analisis.html">Análisis</a></li>
+          <li class="nav-item"><a class="nav-link" href="novedades.html">Novedades</a></li>
+          <li class="nav-item"><a class="nav-link" href="trivias.html">Trivias</a></li>
+          <li class="nav-item"><a class="nav-link" href="foros.html">Foros</a></li>
+          <li class="nav-item"><a class="nav-link" href="acerca.html">Acerca de</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero mb-5">
+    <div class="container">
+      <h1>Análisis y Reseñas</h1>
+      <p>Profundizamos en música, cine y videojuegos indie | Opinión, detalle y valoración</p>
+    </div>
+  </section>
+
+  <div class="container mb-5">
+
+    <!-- Reseña destacada grande -->
+    <h2 class="mb-4">Reseña destacada</h2>
+    <div class="card shadow-sm mb-5">
+      <img src="https://locosxlosjuegos.com/wp-content/uploads/2024/12/developerdogubombdelivers_4323763b.jpg" class="card-img-top" alt="Reseña videojuego indie">
+      <div class="card-body">
+        <h3 class="card-title">“Blue Prince” – Reseña completa del juego del año indie 2025</h3>
+        <p class="review-meta">Por [Tu Nombre] • 15 Octubre 2025 • Plataforma: Windows / PlayStation / Switch</p>
+        <p class="card-text">El innovador puzzle-aventura de pequeños desarrolladores rompe barreras con su diseño narrativo-mecánico y una ejecución casi impecable. Con un Metascore de 92 presta atención a cómo combina rejugabilidad, arte minimalista y emoción pura. :contentReference[oaicite:0]{index=0}</p>
+        <p class="rating">Valoración: ⭐️⭐️⭐️⭐️½ (4.5/5)</p>
+        <a href="analisis-juego-echo-runner.html" class="btn btn-outline-danger">Leer Reseña Completa</a>
+      </div>
+    </div>
+
+    <!-- Reseñas en rejilla -->
+    <h2 class="mb-4">Otras reseñas recientes</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgGQ1Tfe7-jzW2TVmKei5W8E9iYUa3IhrZjg&s" class="card-img-top" alt="Reseña cine indie">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">“The Silent Frame” (2025) – Una exploración visual del silencio</h5>
+            <p class="card-text">Cine independiente que deslumbra por su estilo, banda sonora y ambición narrativa.</p>
+            <p class="review-meta">Por [Tu Nombre] • 10 Octubre 2025 • Género: Drama, Experimental</p>
+            <p class="rating">Valoración: ⭐️⭐️⭐️⭐ (4/5)</p>
+            <a href="analisis-cine-silent-frame.html" class="btn btn-outline-danger mt-auto">Leer más</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <img src="https://cdn-images.dzcdn.net/images/cover/0af8e9c7d44bede62bab689bb949e3fe/0x1900-000000-80-0-0.jpg" class="card-img-top" alt="Reseña música indie">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">“Echoes of Youth” – Álbum debut que redefine el pop indie</h5>
+            <p class="card-text">Una mezcla de sintetizadores, emotividad y producción DIY que marca tendencia.</p>
+            <p class="review-meta">Por [Tu Nombre] • 02 Octubre 2025 • Artista: Glass Garden</p>
+            <p class="rating">Valoración: ⭐️⭐️⭐️½ (3.5/5)</p>
+            <a href="analisis-album-echoes-of-youth.html" class="btn btn-outline-danger mt-auto">Leer más</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <img src="https://images.unsplash.com/photo-1542751110-97427bbecf20?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Reseña videojuego indie 2">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">“Mystic Fields” – Reseña táctica de ambiente onírico</h5>
+            <p class="card-text">Juego independiente que apuesta por atmósfera, estrategia ligera y narrativa ambiental.</p>
+            <p class="review-meta">Por [Tu Nombre] • 25 Septiembre 2025 • Plataforma: PC</p>
+            <p class="rating">Valoración: ⭐️⭐️⭐️¼ (3.25/5)</p>
+            <a href="analisis-juego-starlight-valley.html" class="btn btn-outline-danger mt-auto">Leer más</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Video reseña embed -->
+    <h2 class="mt-5 mb-4">Vídeo reseña destacada</h2>
+    <div class="ratio ratio‐16x9 mb-5">
+      <iframe src="https://www.youtube.com/embed/pfaR1FJGdMc" title="Video reseña indie" allowfullscreen></iframe>
+    </div>
+
+    <!-- Enlaces rápidos a reseñas antiguas -->
+    <h2 class="mt-5 mb-4">Más análisis</h2>
+    <ul class="list-group">
+      <li class="list-group-item"><a href="#">Reseña completa: “DreamScape” – Aventura indie 2025</a></li>
+      <li class="list-group-item"><a href="#">Reseña álbum: “Midnight Waves” – DreamScape Band</a></li>
+      <li class="list-group-item"><a href="#">Reseña película: “Parallel Roads” (2023) – Cine independiente</a></li>
+      <li class="list-group-item"><a href="#">Reseña juego: “Echo Runner” – Plataforma narrativa</a></li>
+    </ul>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-dark text-white text-center py-4 mt-5">
+    <p>&copy; 2025 IndieWorld | Desarrollado por Ever Palomo y Diego Posada</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Trivia Videojuegos Indie | IndieWorld</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background:#f8f9fa; font-family:'Montserrat',sans-serif; }
+    .hero { background:url('https://images.unsplash.com/photo-1542751110-97427bbecf20?auto=format&fit=crop&w=1350&q=80') center/cover; color:white; padding:70px 20px; text-align:center; }
+    .card { border-radius:10px; }
+    .option-label { cursor:pointer; }
+    .progress { height:12px; border-radius:8px; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">IndieWorld</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navv">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navv">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="noticias.html">Noticias</a></li>
+          <li class="nav-item"><a class="nav-link" href="analisis.html">Análisis</a></li>
+          <li class="nav-item"><a class="nav-link" href="novedades.html">Novedades</a></li>
+          <li class="nav-item"><a class="nav-link active" href="trivias.html">Trivias</a></li>
+          <li class="nav-item"><a class="nav-link" href="foros.html">Foros</a></li>
+          <li class="nav-item"><a class="nav-link" href="acerca.html">Acerca de</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero mb-4">
+    <div class="container">
+      <h1 class="display-6 fw-bold">Trivia: Videojuegos Indie</h1>
+      <p>10 preguntas sobre juegos, creadores y clásicos del mundo indie.</p>
+    </div>
+  </section>
+
+  <main class="container mb-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="card shadow-sm p-4">
+          <div class="mb-3 d-flex justify-content-between">
+            <div id="progressText">Pregunta 1 de 10</div>
+            <div id="scoreText">Puntaje: 0</div>
+          </div>
+          <div class="progress mb-3"><div id="progressBar" class="progress-bar bg-danger" style="width:0%"></div></div>
+
+          <div id="questionBlock"></div>
+
+          <div class="d-flex justify-content-between mt-4">
+            <a class="btn btn-secondary" href="trivias.html">Volver</a>
+            <button id="nextBtn" class="btn btn-danger">Siguiente</button>
+          </div>
+        </div>
+
+        <div id="resultCard" class="card shadow-sm p-4 mt-4 d-none">
+          <h4 id="resultTitle"></h4>
+          <p id="resultText"></p>
+          <div class="d-flex gap-2">
+            <button id="retryBtn" class="btn btn-outline-danger">Reintentar</button>
+            <a class="btn btn-secondary" href="trivias.html">Volver a categorías</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-dark text-center text-light py-3">
+    <div class="container">© 2025 IndieWorld | Desarrollado por [Tu Nombre]</div>
+  </footer>
+
+  <script>
+    const questions = [
+      {
+        q: '¿Qué estudio desarrolló "Hollow Knight"?',
+        options: ['Team Cherry','Supergiant Games','Playdead','Thatgamecompany'],
+        a: 0
+      },
+      {
+        q: '¿Qué juego indie fue desarrollado casi enteramente por un solo desarrollador llamado Eric "ConcernedApe" Barone?',
+        options: ['Celeste','Stardew Valley','Undertale','Braid'],
+        a: 1
+      },
+      {
+        q: '¿Qué juego indie popular es un roguelike de acción desarrollado por Supergiant Games?',
+        options: ['Hades','Hyper Light Drifter','Mistover','The Messenger'],
+        a: 0
+      },
+      {
+        q: '¿Qué juego indie se caracteriza por su diseño centrado en el salto con una narrativa personal y fue desarrollado por Matt Makes Games?',
+        options: ['Celeste','Journey','Fez','Dust: An Elysian Tail'],
+        a: 0
+      },
+      {
+        q: '¿Qué RPG indie fue creado por Toby Fox y es conocido por su banda sonora y decisiones morales?',
+        options: ['Undertale','Oxenfree','Papers, Please','Night in the Woods'],
+        a: 0
+      },
+      {
+        q: '¿Qué estudio desarrolló "Bastion" y "Transistor"?',
+        options: ['Team Cherry','Supergiant Games','Campo Santo','Housemarque'],
+        a: 1
+      },
+      {
+        q: '¿Qué juego indie combina agricultura y simulación social y triunfó en Steam como fenómeno indie?',
+        options: ['Stardew Valley','Terraria','Dont Starve','Slime Rancher'],
+        a: 0
+      },
+      {
+        q: '¿Qué título es conocido por su estética pixel art y su narrativa ambiental (creado por Playdead)?',
+        options: ['Limbo','Inside','Celeste','Fez'],
+        a: 1
+      },
+      {
+        q: '¿Qué plataforma digital es famosa por ayudar a distribuir juegos indie y darles visibilidad?',
+        options: ['Steam','Xbox Live','Origin','uPlay'],
+        a: 0
+      },
+      {
+        q: '¿Qué herramienta muy popular usan desarrolladores indie para crear juegos 2D de forma accesible? (motor, con versión gratuita)',
+        options: ['Unity','Unreal Engine','RPG Maker','GameMaker Studio'],
+        a: 3
+      }
+    ];
+
+    let current = 0, score = 0;
+    const total = questions.length;
+    const qBlock = document.getElementById('questionBlock');
+    const progressBar = document.getElementById('progressBar');
+    const progressText = document.getElementById('progressText');
+    const scoreText = document.getElementById('scoreText');
+    const nextBtn = document.getElementById('nextBtn');
+    const resultCard = document.getElementById('resultCard');
+    const resultTitle = document.getElementById('resultTitle');
+    const resultText = document.getElementById('resultText');
+    const retryBtn = document.getElementById('retryBtn');
+
+    function renderQuestion() {
+      const item = questions[current];
+      qBlock.innerHTML = `
+        <h5 class="mb-3">${item.q}</h5>
+        <div id="options" class="list-group">
+          ${item.options.map((opt,i)=>`
+            <label class="list-group-item option-label">
+              <input type="radio" name="opt" class="form-check-input me-2" value="${i}"> ${opt}
+            </label>`).join('')}
+        </div>
+      `;
+      progressText.textContent = `Pregunta ${current+1} de ${total}`;
+      progressBar.style.width = `${((current)/total)*100}%`;
+      scoreText.textContent = `Puntaje: ${score}`;
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    function showResult() {
+      qBlock.innerHTML = '';
+      resultCard.classList.remove('d-none');
+      const percent = Math.round((score/total)*100);
+      resultTitle.textContent = `Tu puntuación: ${score} / ${total} (${percent}%)`;
+      if (percent === 100) resultText.textContent = '¡Impresionante! Eres un experto en juegos indie.';
+      else if (percent >= 80) resultText.textContent = 'Muy bien — conoces muchos clásicos indie.';
+      else if (percent >= 50) resultText.textContent = 'Buen trabajo — todavía hay juegos por descubrir.';
+      else resultText.textContent = 'Sigue jugando y descubriendo títulos indie increíbles.';
+    }
+
+    nextBtn.addEventListener('click', ()=> {
+      const chosen = document.querySelector('input[name="opt"]:checked');
+      if (!chosen) { alert('Selecciona una respuesta antes de continuar'); return; }
+      const val = Number(chosen.value);
+      if (val === questions[current].a) score++;
+      current++;
+      if (current < total) renderQuestion();
+      else { progressBar.style.width = `100%`; scoreText.textContent = `Puntaje: ${score}`; showResult(); nextBtn.disabled=true; }
+    });
+
+    retryBtn.addEventListener('click', ()=> {
+      current = 0; score = 0; nextBtn.disabled=false; resultCard.classList.add('d-none'); renderQuestion();
+    });
+
+    renderQuestion();
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

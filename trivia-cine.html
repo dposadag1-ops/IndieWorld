@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Trivia Cine Independiente | IndieWorld</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background:#f8f9fa; font-family:'Montserrat',sans-serif; }
+    .hero { background:url('https://images.unsplash.com/photo-1497032628192-86f99bcd76bc?auto=format&fit=crop&w=1350&q=80') center/cover; color:white; padding:70px 20px; text-align:center; }
+    .card { border-radius:10px; }
+    .option-label { cursor:pointer; }
+    .progress { height:12px; border-radius:8px; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">IndieWorld</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navc">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navc">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="noticias.html">Noticias</a></li>
+          <li class="nav-item"><a class="nav-link" href="analisis.html">Análisis</a></li>
+          <li class="nav-item"><a class="nav-link" href="novedades.html">Novedades</a></li>
+          <li class="nav-item"><a class="nav-link active" href="trivias.html">Trivias</a></li>
+          <li class="nav-item"><a class="nav-link" href="foros.html">Foros</a></li>
+          <li class="nav-item"><a class="nav-link" href="acerca.html">Acerca de</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero mb-4">
+    <div class="container">
+      <h1 class="display-6 fw-bold">Trivia: Cine Independiente</h1>
+      <p>10 preguntas sobre películas, directores y festivales del cine indie.</p>
+    </div>
+  </section>
+
+  <main class="container mb-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="card shadow-sm p-4">
+          <div class="mb-3 d-flex justify-content-between">
+            <div id="progressText">Pregunta 1 de 10</div>
+            <div id="scoreText">Puntaje: 0</div>
+          </div>
+          <div class="progress mb-3"><div id="progressBar" class="progress-bar bg-danger" style="width:0%"></div></div>
+
+          <div id="questionBlock"></div>
+
+          <div class="d-flex justify-content-between mt-4">
+            <a class="btn btn-secondary" href="trivias.html">Volver</a>
+            <button id="nextBtn" class="btn btn-danger">Siguiente</button>
+          </div>
+        </div>
+
+        <div id="resultCard" class="card shadow-sm p-4 mt-4 d-none">
+          <h4 id="resultTitle"></h4>
+          <p id="resultText"></p>
+          <div class="d-flex gap-2">
+            <button id="retryBtn" class="btn btn-outline-danger">Reintentar</button>
+            <a class="btn btn-secondary" href="trivias.html">Volver a categorías</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-dark text-center text-light py-3">
+    <div class="container">© 2025 IndieWorld | Desarrollado por [Tu Nombre]</div>
+  </footer>
+
+  <script>
+    const questions = [
+      {
+        q: '¿Qué director dirigió "Moonlight", película ganadora del Oscar que a menudo se menciona como ejemplo de cine independiente moderno?',
+        options: ['Barry Jenkins','Greta Gerwig','Bong Joon-ho','Alejandro González Iñárritu'],
+        a: 0
+      },
+      {
+        q: '¿Qué película independiente dirigida por Greta Gerwig cuenta la historia de una adolescente en Sacramento?',
+        options: ['Lady Bird','Frances Ha','The Florida Project','A Ghost Story'],
+        a: 0
+      },
+      {
+        q: '¿En qué festival estadounidense se exhiben tradicionalmente muchas películas independientes y cortometrajes cada año?',
+        options: ['Cannes','Sundance','Berlin','Venice'],
+        a: 1
+      },
+      {
+        q: '¿Qué película experimental/surrealista dirigida por Robert Eggers es conocida por su fotografía en blanco y negro y ambientes opresivos?',
+        options: ['The Lighthouse','Moonrise Kingdom','The Babadook','Midsommar'],
+        a: 0
+      },
+      {
+        q: '¿Qué película protagonizada por Riz Ahmed y centrada en un baterista sordo obtuvo gran reconocimiento como film indie?',
+        options: ['Sound of Metal','Whiplash','The Wrestler','Short Term 12'],
+        a: 0
+      },
+      {
+        q: '¿Qué término describe películas hechas fuera del sistema de estudio, a menudo con presupuestos reducidos y mayor libertad creativa?',
+        options: ['Blockbuster','Indie','Mainstream','Franchise'],
+        a: 1
+      },
+      {
+        q: '¿Qué directora es conocida por su trabajo independiente y por películas como "Frances Ha"?',
+        options: ['Noah Baumbach','Greta Gerwig','Lynne Ramsay','Chloé Zhao'],
+        a: 1
+      },
+      {
+        q: '¿Qué película de 2019 dirigida por Bong Joon-ho, aunque no exactamente "indie", ganó el Oscar a mejor película y aumentó la atención global hacia el cine de autor de países no anglófonos?',
+        options: ['Parasite','Roma','Shoplifters','Portrait of a Lady on Fire'],
+        a: 0
+      },
+      {
+        q: '¿Qué festival en Francia es conocido por su prestigio y por atraer tanto cine de autor como premieres internacionales?',
+        options: ['Cannes Film Festival','Tribeca','Sundance','Telluride'],
+        a: 0
+      },
+      {
+        q: '¿Qué película de A24 (productora que apoya mucho cine de autor) fue dirigida por Robert Eggers?',
+        options: ['The Lighthouse','Ex Machina','Lady Bird','Moonlight'],
+        a: 0
+      }
+    ];
+
+    let current = 0, score = 0;
+    const total = questions.length;
+    const qBlock = document.getElementById('questionBlock');
+    const progressBar = document.getElementById('progressBar');
+    const progressText = document.getElementById('progressText');
+    const scoreText = document.getElementById('scoreText');
+    const nextBtn = document.getElementById('nextBtn');
+    const resultCard = document.getElementById('resultCard');
+    const resultTitle = document.getElementById('resultTitle');
+    const resultText = document.getElementById('resultText');
+    const retryBtn = document.getElementById('retryBtn');
+
+    function renderQuestion() {
+      const item = questions[current];
+      qBlock.innerHTML = `
+        <h5 class="mb-3">${item.q}</h5>
+        <div id="options" class="list-group">
+          ${item.options.map((opt,i)=>`
+            <label class="list-group-item option-label">
+              <input type="radio" name="opt" class="form-check-input me-2" value="${i}"> ${opt}
+            </label>`).join('')}
+        </div>
+      `;
+      progressText.textContent = `Pregunta ${current+1} de ${total}`;
+      progressBar.style.width = `${((current)/total)*100}%`;
+      scoreText.textContent = `Puntaje: ${score}`;
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    function showResult() {
+      qBlock.innerHTML = '';
+      resultCard.classList.remove('d-none');
+      const percent = Math.round((score/total)*100);
+      resultTitle.textContent = `Tu puntuación: ${score} / ${total} (${percent}%)`;
+      if (percent === 100) resultText.textContent = '¡Fenomenal! Eres un experto en cine independiente.';
+      else if (percent >= 80) resultText.textContent = 'Gran trabajo — conoces muy bien el cine indie.';
+      else if (percent >= 50) resultText.textContent = 'Buen trabajo — hay muchas películas por explorar.';
+      else resultText.textContent = 'Perfecto momento para ver más cine independiente.';
+    }
+
+    nextBtn.addEventListener('click', ()=> {
+      const chosen = document.querySelector('input[name="opt"]:checked');
+      if (!chosen) { alert('Selecciona una respuesta antes de continuar'); return; }
+      const val = Number(chosen.value);
+      if (val === questions[current].a) score++;
+      current++;
+      if (current < total) renderQuestion();
+      else { progressBar.style.width = `100%`; scoreText.textContent = `Puntaje: ${score}`; showResult(); nextBtn.disabled=true; }
+    });
+
+    retryBtn.addEventListener('click', ()=> {
+      current = 0; score = 0; nextBtn.disabled=false; resultCard.classList.add('d-none'); renderQuestion();
+    });
+
+    renderQuestion();
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

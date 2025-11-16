@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Trivia Música Indie | IndieWorld</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background:#f8f9fa; font-family:'Montserrat',sans-serif; }
+    .hero { background:url('https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2?auto=format&fit=crop&w=1350&q=80') center/cover; color:white; padding:70px 20px; text-align:center; }
+    .card { border-radius:10px; }
+    .option-label { cursor:pointer; }
+    .option-checked { background:#ffecec; }
+    .progress { height:12px; border-radius:8px; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">IndieWorld</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navm">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navm">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="noticias.html">Noticias</a></li>
+          <li class="nav-item"><a class="nav-link" href="analisis.html">Análisis</a></li>
+          <li class="nav-item"><a class="nav-link" href="novedades.html">Novedades</a></li>
+          <li class="nav-item"><a class="nav-link active" href="trivias.html">Trivias</a></li>
+          <li class="nav-item"><a class="nav-link" href="foros.html">Foros</a></li>
+          <li class="nav-item"><a class="nav-link" href="acerca.html">Acerca de</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero mb-4">
+    <div class="container">
+      <h1 class="display-6 fw-bold">Trivia: Música Indie</h1>
+      <p>10 preguntas sobre bandas, discos y canciones que marcaron la escena independiente.</p>
+    </div>
+  </section>
+
+  <!-- TRIVIA -->
+  <main class="container mb-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="card shadow-sm p-4">
+          <div id="progressWrapper" class="mb-3">
+            <div class="d-flex justify-content-between">
+              <div id="progressText">Pregunta 1 de 10</div>
+              <div id="scoreText">Puntaje: 0</div>
+            </div>
+            <div class="progress mt-2">
+              <div id="progressBar" class="progress-bar bg-danger" role="progressbar" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div id="questionBlock">
+            <!-- pregunta se renderiza aquí -->
+          </div>
+
+          <div class="d-flex justify-content-between mt-4">
+            <a class="btn btn-secondary" href="trivias.html">Volver</a>
+            <button id="nextBtn" class="btn btn-danger">Siguiente</button>
+          </div>
+        </div>
+
+        <!-- resultado -->
+        <div id="resultCard" class="card shadow-sm p-4 mt-4 d-none">
+          <h4 id="resultTitle"></h4>
+          <p id="resultText"></p>
+          <div class="d-flex gap-2">
+            <button id="retryBtn" class="btn btn-outline-danger">Reintentar</button>
+            <a class="btn btn-secondary" href="trivias.html">Volver a categorías</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-dark text-center text-light py-3">
+    <div class="container">© 2025 IndieWorld | Desarrollado por [Tu Nombre]</div>
+  </footer>
+
+  <script>
+    // Preguntas reales (10)
+    const questions = [
+      {
+        q: '¿Qué banda lanzó el álbum "AM" en 2013, que incluye el tema "Do I Wanna Know?"?',
+        options: ['The Strokes', 'Arctic Monkeys', 'Tame Impala', 'Vampire Weekend'],
+        a: 1
+      },
+      {
+        q: '¿Quién es el creador/solista detrás del proyecto "ConcernedApe", autor de Stardew Valley? (nombre del desarrollador)',
+        options: ['Eric Barone', 'Toby Fox', 'Jonathan Blow', 'Phil Fish'],
+        a: 0
+      },
+      {
+        q: '¿Qué artista está asociada con el álbum "Punisher" y la escena indie folk reciente?',
+        options: ['Phoebe Bridgers', 'Lana Del Rey', 'Florence Welch', 'St. Vincent'],
+        a: 0
+      },
+      {
+        q: '¿Qué banda lanzó el álbum "Is This It" en 2001 y es considerado influyente en el indie rock moderno?',
+        options: ['Franz Ferdinand', 'The Strokes', 'Interpol', 'Yeah Yeah Yeahs'],
+        a: 1
+      },
+      {
+        q: '¿Cuál de estos artistas es conocido por un sonido lo-fi y por canciones como "Chamber of Reflection"?',
+        options: ['Mac DeMarco', 'Beck', 'Bon Iver', 'Kevin Parker'],
+        a: 0
+      },
+      {
+        q: '¿Qué dúo australiano liderado por Kevin Parker es conocido por el hit "The Less I Know The Better"?',
+        options: ['Tame Impala', 'Chet Faker', 'Empire of the Sun', 'Cut Copy'],
+        a: 0
+      },
+      {
+        q: '¿Qué grupo lanzó el icónico álbum "Funeral" (2004), referente del indie rock/alternativo?',
+        options: ['Arcade Fire', 'The National', 'Modest Mouse', 'Interpol'],
+        a: 0
+      },
+      {
+        q: '¿Qué artista compuso la banda sonora del álbum “Carrie & Lowell” (no exactamente indie pop pero influyente en la escena folk)?',
+        options: ['Sufjan Stevens', 'Bon Iver', 'Iron & Wine', 'Nick Cave'],
+        a: 0
+      },
+      {
+        q: '¿Qué festival es conocido por impulsar a artistas indie emergentes en EE. UU. cada año? (famoso por lanzar carreras)',
+        options: ['Coachella', 'Sundance', 'SXSW', 'Tribeca'],
+        a: 2
+      },
+      {
+        q: '¿Qué banda/referente es asociada con el revival del garage/indie a principios de los 2000 y la canción "Reptilia"?',
+        options: ['The Strokes', 'Kings of Leon', 'The White Stripes', 'Interpol'],
+        a: 0
+      }
+    ];
+
+    let current = 0, score = 0;
+    const total = questions.length;
+    const qBlock = document.getElementById('questionBlock');
+    const progressBar = document.getElementById('progressBar');
+    const progressText = document.getElementById('progressText');
+    const scoreText = document.getElementById('scoreText');
+    const nextBtn = document.getElementById('nextBtn');
+    const resultCard = document.getElementById('resultCard');
+    const resultTitle = document.getElementById('resultTitle');
+    const resultText = document.getElementById('resultText');
+    const retryBtn = document.getElementById('retryBtn');
+
+    function renderQuestion() {
+      const item = questions[current];
+      qBlock.innerHTML = `
+        <h5 class="mb-3">${item.q}</h5>
+        <div id="options" class="list-group">
+          ${item.options.map((opt,i)=>`
+            <label class="list-group-item option-label">
+              <input type="radio" name="opt" class="form-check-input me-2" value="${i}"> ${opt}
+            </label>`).join('')}
+        </div>
+      `;
+      progressText.textContent = `Pregunta ${current+1} de ${total}`;
+      progressBar.style.width = `${((current)/total)*100}%`;
+      scoreText.textContent = `Puntaje: ${score}`;
+      // scroll to top of card for better UX
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    function showResult() {
+      qBlock.innerHTML = '';
+      resultCard.classList.remove('d-none');
+      const percent = Math.round((score/total)*100);
+      resultTitle.textContent = `Tu puntuación: ${score} / ${total} (${percent}%)`;
+      if (percent === 100) {
+        resultText.textContent = '¡Perfecto! Eres todo un experto en música indie.';
+      } else if (percent >= 80) {
+        resultText.textContent = '¡Muy bien! Tienes un gran conocimiento del género.';
+      } else if (percent >= 50) {
+        resultText.textContent = 'Buen intento — conoces bastante, pero todavía hay sorpresas por descubrir.';
+      } else {
+        resultText.textContent = 'Sigue explorando la escena indie — ¡hay muchos tesoros por descubrir!';
+      }
+    }
+
+    nextBtn.addEventListener('click', ()=> {
+      const chosen = document.querySelector('input[name="opt"]:checked');
+      if (!chosen) { alert('Selecciona una respuesta antes de continuar'); return; }
+      const val = Number(chosen.value);
+      if (val === questions[current].a) score++;
+      current++;
+      if (current < total) {
+        renderQuestion();
+      } else {
+        // final
+        progressBar.style.width = `100%`;
+        scoreText.textContent = `Puntaje: ${score}`;
+        showResult();
+        nextBtn.disabled = true;
+      }
+    });
+
+    retryBtn.addEventListener('click', ()=> {
+      current = 0; score = 0; nextBtn.disabled = false; resultCard.classList.add('d-none'); renderQuestion();
+    });
+
+    // inicial
+    renderQuestion();
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

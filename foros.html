@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Foros | IndieWorld</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --brand:#ff3c3c;
+      --muted:#6c757d;
+      --card-bg:#ffffff;
+      --page-bg:#f8f9fa;
+    }
+    body { background: var(--page-bg); font-family: 'Montserrat', sans-serif; color:#222; }
+    .navbar-brand { color: var(--brand) !important; font-weight:700; }
+    .hero {
+      background: url('https://images.unsplash.com/photo-1517602302552-471fe67acf66?auto=format&fit=crop&w=1350&q=80') center/cover;
+      color: white; padding:70px 20px; text-align:center;
+      text-shadow: 1px 1px 6px rgba(0,0,0,0.55);
+    }
+    .card-topic img { max-height:160px; object-fit:cover; border-radius:6px; width:100%; }
+    .small-muted { font-size:0.85rem; color:var(--muted); }
+    .comment { background:#fff; border-radius:8px; padding:10px; margin-bottom:10px; box-shadow:0 1px 2px rgba(0,0,0,0.03); }
+    .category-badge { text-transform:uppercase; font-size:0.7rem; letter-spacing:0.04em; }
+    .no-data { color:var(--muted); }
+    .btn-brand { border-color:var(--brand); color:var(--brand); }
+    .btn-brand:hover { background:var(--brand); color:white; }
+    .form-control:focus { box-shadow:0 0 0 .15rem rgba(255,60,60,0.12); border-color:var(--brand); }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">IndieWorld</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navf">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navf">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="noticias.html">Noticias</a></li>
+          <li class="nav-item"><a class="nav-link" href="analisis.html">Análisis</a></li>
+          <li class="nav-item"><a class="nav-link" href="novedades.html">Novedades</a></li>
+          <li class="nav-item"><a class="nav-link active" href="foros.html">Foros</a></li>
+          <li class="nav-item"><a class="nav-link" href="trivias.html">Trivias</a></li>
+          <li class="nav-item"><a class="nav-link" href="acerca.html">Acerca de</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero mb-4">
+    <div class="container">
+      <h1 class="display-5 fw-bold">Foros de la Comunidad Indie</h1>
+      <p class="lead">Comparte proyectos, recomendaciones y debates sobre Música, Videojuegos y Cine independiente.</p>
+    </div>
+  </section>
+
+  <main class="container mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+      <div>
+        <div class="btn-group" role="group" aria-label="categorias">
+          <button class="btn btn-outline-dark category-btn active" data-cat="all">Todas</button>
+          <button class="btn btn-outline-dark category-btn" data-cat="musica">🎵 Música</button>
+          <button class="btn btn-outline-dark category-btn" data-cat="videojuegos">🎮 Videojuegos</button>
+          <button class="btn btn-outline-dark category-btn" data-cat="cine">🎬 Cine</button>
+        </div>
+      </div>
+
+      <div class="d-flex gap-2 align-items-center">
+        <input id="searchInput" class="form-control form-control-sm" style="min-width:240px" placeholder="Buscar temas, autores o contenido...">
+        <button id="newTopicBtn" class="btn btn-danger">+ Crear tema</button>
+        <div class="btn-group ms-1">
+          <button id="clearAllBtn" class="btn btn-outline-secondary" title="Borrar todos los temas (localStorage)">Limpiar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4" id="topicsContainer">
+      <!-- topics -->
+    </div>
+
+    <div id="emptyState" class="text-center mt-5 d-none">
+      <p class="lead no-data">No hay temas aún. Sé el primero en crear uno 🙂</p>
+      <button class="btn btn-outline-danger" id="startFirstBtn">Crear tema</button>
+    </div>
+  </main>
+
+  <footer class="bg-dark text-center text-light py-3">
+    <div class="container">© 2025 IndieWorld | Desarrollado por [Tu Nombre]</div>
+  </footer>
+
+  <!-- MODAL: CREAR TEMA -->
+  <div class="modal fade" id="modalNewTopic" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <form id="formNewTopic">
+          <div class="modal-header">
+            <h5 class="modal-title">Crear nuevo tema</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label">Título</label>
+                <input required id="topicTitle" class="form-control" maxlength="140" placeholder="Ej: Recomendaciones de bandas indie actuales">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Autor (alias)</label>
+                <input id="topicAuthor" class="form-control" maxlength="40" placeholder="Tu nombre o alias (opcional)">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Categoría</label>
+                <select id="topicCategory" class="form-select">
+                  <option value="musica">🎵 Música</option>
+                  <option value="videojuegos">🎮 Videojuegos</option>
+                  <option value="cine">🎬 Cine</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Contenido / descripción</label>
+                <textarea id="topicContent" class="form-control" rows="5" required placeholder="Escribe el contenido del tema..."></textarea>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Imagen (subir desde tu equipo)</label>
+                <input id="topicImageFile" type="file" accept="image/*" class="form-control">
+                <div class="form-text">La imagen se guardará localmente en tu navegador.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">O URL externa (imagen o enlace)</label>
+                <input id="topicImageUrl" class="form-control" placeholder="https://... (opcional)">
+                <div class="form-text">Si subes una imagen desde el equipo, prevalecerá esa imagen.</div>
+              </div>
+            </div>
+            <div class="mt-3 small-muted">Nota: por seguridad, no se suben archivos a servidores; todos los datos se guardan en tu navegador (localStorage).</div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-danger">Publicar tema</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: VER TEMA -->
+  <div class="modal fade" id="modalViewTopic" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 id="viewTitle" class="modal-title">Título</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div id="viewMeta" class="mb-2 small-muted"></div>
+
+          <div id="viewImageContainer" class="mb-3 d-none">
+            <img id="viewImage" src="" alt="imagen" class="img-fluid rounded">
+          </div>
+
+          <div id="viewContent" class="mb-3"></div>
+
+          <div id="viewLinkContainer" class="mb-3 d-none">
+            <a id="viewLink" href="#" target="_blank" rel="noopener noreferrer"></a>
+          </div>
+
+          <hr>
+          <h6>Comentarios</h6>
+          <div id="commentsList" class="mb-3"></div>
+
+          <div class="card p-3 mb-2">
+            <h6 class="mb-2">Añadir comentario</h6>
+            <form id="formComment">
+              <div class="mb-2">
+                <input id="commentAuthor" class="form-control" placeholder="Tu nombre o alias (opcional)">
+              </div>
+              <div class="mb-2">
+                <textarea id="commentText" class="form-control" rows="3" placeholder="Escribe tu comentario..." required></textarea>
+              </div>
+              <div class="d-flex justify-content-between">
+                <small class="text-muted">Los datos se guardan localmente en tu navegador.</small>
+                <div>
+                  <button type="button" id="clearCommentsBtn" class="btn btn-outline-secondary me-2">Borrar comentarios</button>
+                  <button type="submit" class="btn btn-danger">Publicar comentario</button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+        </div>
+        <div class="modal-footer">
+          <button id="deleteTopicBtn" type="button" class="btn btn-outline-danger me-auto">Eliminar tema</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // ---------- CONSTANTES Y UTILIDADES ----------
+    const LS_KEY = 'indieworld_foros_topics_v2';
+
+    function nowStr(ts = Date.now()) {
+      const d = new Date(ts);
+      return d.toLocaleString();
+    }
+
+    function safeText(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replaceAll('&','&amp;')
+        .replaceAll('<','&lt;')
+        .replaceAll('>','&gt;')
+        .replaceAll('"','&quot;')
+        .replaceAll("'",'&#39;');
+    }
+
+    function isValidHttpUrl(string) {
+      if (!string) return false;
+      try {
+        const url = new URL(string);
+        return url.protocol === 'http:' || url.protocol === 'https:';
+      } catch (_) { return false; }
+    }
+
+    // ---------- STORAGE ----------
+    function loadTopics() {
+      const raw = localStorage.getItem(LS_KEY);
+      if (!raw) return [];
+      try { return JSON.parse(raw); } catch (e) { return []; }
+    }
+    function saveTopics(topics) {
+      localStorage.setItem(LS_KEY, JSON.stringify(topics));
+    }
+
+    // ---------- CRUD TÓPICOS ----------
+    function createTopic({ title, author, category, content, imageData, imageUrl }) {
+      const topics = loadTopics();
+      const t = {
+        id: 't' + Date.now() + Math.floor(Math.random()*999),
+        title: safeText(title),
+        author: author ? safeText(author) : 'Anónimo',
+        category,
+        content: safeText(content),
+        image: imageData || (isValidHttpUrl(imageUrl) ? imageUrl : ''),
+        link: (isValidHttpUrl(imageUrl) && !imageData) ? imageUrl : '',
+        createdAt: Date.now(),
+        comments: [] // {id, author, text, createdAt}
+      };
+      topics.unshift(t);
+      saveTopics(topics);
+      return t;
+    }
+
+    function deleteTopic(id) {
+      let topics = loadTopics();
+      topics = topics.filter(t => t.id !== id);
+      saveTopics(topics);
+    }
+
+    function addComment(topicId, { author, text }) {
+      const topics = loadTopics();
+      const idx = topics.findIndex(t => t.id === topicId);
+      if (idx === -1) return null;
+      const c = { id: 'c' + Date.now() + Math.floor(Math.random()*999), author: author ? safeText(author) : 'Anónimo', text: safeText(text), createdAt: Date.now() };
+      topics[idx].comments.push(c);
+      saveTopics(topics);
+      return c;
+    }
+
+    function deleteComment(topicId, commentId) {
+      const topics = loadTopics();
+      const idx = topics.findIndex(t => t.id === topicId);
+      if (idx === -1) return;
+      topics[idx].comments = topics[idx].comments.filter(c => c.id !== commentId);
+      saveTopics(topics);
+    }
+
+    // ---------- RENDER ----------
+    const topicsContainer = document.getElementById('topicsContainer');
+    const emptyState = document.getElementById('emptyState');
+    const searchInput = document.getElementById('searchInput');
+    const categoryBtns = document.querySelectorAll('.category-btn');
+    const newTopicBtn = document.getElementById('newTopicBtn');
+    const startFirstBtn = document.getElementById('startFirstBtn');
+    const clearAllBtn = document.getElementById('clearAllBtn');
+
+    let currentFilter = 'all';
+    let currentSearch = '';
+
+    function renderTopics() {
+      const topics = loadTopics();
+      let filtered = topics.slice();
+      if (currentFilter !== 'all') filtered = filtered.filter(t => t.category === currentFilter);
+      if (currentSearch.trim()) {
+        const s = currentSearch.trim().toLowerCase();
+        filtered = filtered.filter(t =>
+          t.title.toLowerCase().includes(s) ||
+          t.content.toLowerCase().includes(s) ||
+          t.author.toLowerCase().includes(s)
+        );
+      }
+
+      topicsContainer.innerHTML = '';
+      if (filtered.length === 0) {
+        emptyState.classList.remove('d-none');
+      } else {
+        emptyState.classList.add('d-none');
+      }
+
+      filtered.forEach(t => {
+        const col = document.createElement('div');
+        col.className = 'col-md-6 col-lg-4';
+        col.innerHTML = topicCardHtml(t);
+        topicsContainer.appendChild(col);
+
+        // bind buttons
+        col.querySelector('.open-topic-btn')?.addEventListener('click', () => openTopicModal(t.id));
+        col.querySelector('.delete-topic-btn')?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (!confirm('Eliminar tema: ' + t.title + ' ?')) return;
+          deleteTopic(t.id);
+          renderTopics();
+        });
+      });
+    }
+
+    function topicCardHtml(t) {
+      const excerpt = (t.content.length > 140) ? t.content.slice(0,140) + '...' : t.content;
+      return `
+        <div class="card h-100 shadow-sm card-topic">
+          ${t.image ? `<img src="${t.image}" class="card-img-top" alt="imagen tema">` : ''}
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <h5 class="card-title mb-0" style="word-break:break-word">${t.title}</h5>
+              <span class="badge bg-danger category-badge">${t.category}</span>
+            </div>
+            <p class="small-muted mb-2">por <strong>${t.author}</strong> · ${nowStr(t.createdAt)}</p>
+            <p class="card-text" style="flex:1; color:#333">${excerpt}</p>
+            <div class="d-flex gap-2 mt-3">
+              <button class="btn btn-sm btn-outline-danger open-topic-btn">Ver tema</button>
+              <button class="btn btn-sm btn-outline-secondary delete-topic-btn">Eliminar</button>
+              <a ${t.link ? `href="${t.link}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-dark ms-auto"` : 'href="#" class="btn btn-sm btn-outline-dark disabled ms-auto"'}>${t.link ? 'Abrir link' : 'Sin link'}</a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------- MODAL VIEW ----------
+    const modalNew = new bootstrap.Modal(document.getElementById('modalNewTopic'));
+    const modalView = new bootstrap.Modal(document.getElementById('modalViewTopic'));
+
+    const viewTitle = document.getElementById('viewTitle');
+    const viewMeta = document.getElementById('viewMeta');
+    const viewImageContainer = document.getElementById('viewImageContainer');
+    const viewImage = document.getElementById('viewImage');
+    const viewContent = document.getElementById('viewContent');
+    const viewLinkContainer = document.getElementById('viewLinkContainer');
+    const viewLink = document.getElementById('viewLink');
+    const commentsList = document.getElementById('commentsList');
+    const deleteTopicBtn = document.getElementById('deleteTopicBtn');
+
+    let openedTopicId = null;
+
+    function openTopicModal(id) {
+      const topics = loadTopics();
+      const t = topics.find(x => x.id === id);
+      if (!t) return alert('Tema no encontrado');
+      openedTopicId = t.id;
+      viewTitle.textContent = t.title;
+      viewMeta.textContent = `Por ${t.author} • ${nowStr(t.createdAt)} • ${t.comments.length} comentarios`;
+      if (t.image) { viewImage.src = t.image; viewImageContainer.classList.remove('d-none'); } else { viewImageContainer.classList.add('d-none'); }
+      viewContent.innerHTML = `<div style="white-space:pre-wrap">${t.content}</div>`;
+      if (t.link) { viewLink.href = t.link; viewLink.textContent = t.link; viewLinkContainer.classList.remove('d-none'); } else { viewLinkContainer.classList.add('d-none'); }
+      renderComments(t.comments);
+      modalView.show();
+    }
+
+    function renderComments(comments) {
+      commentsList.innerHTML = '';
+      if (!comments || comments.length === 0) {
+        commentsList.innerHTML = '<div class="text-muted mb-3">Aún no hay comentarios — sé el primero.</div>';
+        return;
+      }
+      comments.forEach(c => {
+        const div = document.createElement('div');
+        div.className = 'comment';
+        div.innerHTML = `
+          <div class="d-flex justify-content-between align-items-start">
+            <div><strong>${c.author}</strong> <span class="small-muted">• ${nowStr(c.createdAt)}</span></div>
+            <div><button class="btn btn-sm btn-link text-danger remove-comment-btn" data-cid="${c.id}">Eliminar</button></div>
+          </div>
+          <div style="white-space:pre-wrap; margin-top:6px">${c.text}</div>
+        `;
+        commentsList.appendChild(div);
+        div.querySelector('.remove-comment-btn')?.addEventListener('click', () => {
+          if (!confirm('Eliminar comentario?')) return;
+          deleteComment(openedTopicId, c.id);
+          const t = loadTopics().find(x => x.id === openedTopicId) || {comments:[]};
+          renderComments(t.comments);
+          renderTopics();
+        });
+      });
+    }
+
+    // ---------- FORM CREAR TEMA: manejo imagen subida ----------
+    const formNewTopic = document.getElementById('formNewTopic');
+    const fileInput = document.getElementById('topicImageFile');
+    let lastUploadedDataUrl = null;
+
+    fileInput.addEventListener('change', () => {
+      const file = fileInput.files[0];
+      if (!file) { lastUploadedDataUrl = null; return; }
+      if (!file.type.startsWith('image/')) { alert('Solo se permiten imágenes'); fileInput.value = ''; lastUploadedDataUrl = null; return; }
+      const reader = new FileReader();
+      reader.onload = (e) => { lastUploadedDataUrl = e.target.result; };
+      reader.readAsDataURL(file);
+    });
+
+    formNewTopic.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('topicTitle').value.trim();
+      const author = document.getElementById('topicAuthor').value.trim();
+      const category = document.getElementById('topicCategory').value;
+      const content = document.getElementById('topicContent').value.trim();
+      const imageUrl = document.getElementById('topicImageUrl').value.trim();
+
+      if (!title || !content) return alert('Completa el título y el contenido.');
+
+      // Si se subió una imagen, la usamos; si no, validamos URL externa
+      const imageData = lastUploadedDataUrl || (isValidHttpUrl(imageUrl) ? imageUrl : '');
+
+      const t = createTopic({ title, author, category, content, imageData, imageUrl });
+      modalNew.hide();
+      formNewTopic.reset();
+      lastUploadedDataUrl = null;
+      renderTopics();
+
+      // abrir el tema nuevo después de cortito
+      setTimeout(()=> openTopicModal(t.id), 350);
+    });
+
+    // ---------- FORM COMENTARIOS ----------
+    const formComment = document.getElementById('formComment');
+    formComment.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const author = document.getElementById('commentAuthor').value.trim();
+      const text = document.getElementById('commentText').value.trim();
+      if (!text) return alert('Escribe un comentario');
+      addComment(openedTopicId, { author, text });
+      document.getElementById('commentAuthor').value = '';
+      document.getElementById('commentText').value = '';
+      const t = loadTopics().find(x => x.id === openedTopicId) || {comments:[]};
+      renderComments(t.comments);
+      renderTopics();
+    });
+
+    document.getElementById('clearCommentsBtn').addEventListener('click', ()=> {
+      if (!confirm('Borrar todos los comentarios de este tema?')) return;
+      const topics = loadTopics();
+      const idx = topics.findIndex(t => t.id === openedTopicId);
+      if (idx === -1) return;
+      topics[idx].comments = [];
+      saveTopics(topics);
+      renderComments([]);
+      renderTopics();
+    });
+
+    deleteTopicBtn.addEventListener('click', ()=> {
+      if (!confirm('Eliminar este tema permanentemente?')) return;
+      deleteTopic(openedTopicId);
+      modalView.hide();
+      renderTopics();
+    });
+
+    // ---------- SEARCH Y FILTRO ----------
+    searchInput.addEventListener('input', (e) => {
+      currentSearch = e.target.value;
+      renderTopics();
+    });
+
+    categoryBtns.forEach(b => {
+      b.addEventListener('click', () => {
+        categoryBtns.forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        currentFilter = b.getAttribute('data-cat');
+        renderTopics();
+      });
+    });
+
+    newTopicBtn.addEventListener('click', ()=> modalNew.show());
+    startFirstBtn?.addEventListener('click', ()=> modalNew.show());
+
+    clearAllBtn.addEventListener('click', ()=> {
+      if (!confirm('Esto borrará todos los temas guardados en este navegador. ¿Continuar?')) return;
+      localStorage.removeItem(LS_KEY);
+      renderTopics();
+    });
+
+    // ---------- INICIALIZACIÓN ----------
+    renderTopics();
+
+    // Opcional: seed demo content si no hay nada (solo la primera vez)
+    (function seedIfEmpty(){
+      const t = loadTopics();
+      if (t.length === 0) {
+        const demo = [
+          { title:'Recomendaciones: bandas indie 2025', author:'Luna', category:'musica', content:'Compartan bandas nuevas que hayan descubierto este año. Yo recomiendo Violet Sky y Glass Garden.', image:'', link:'', createdAt:Date.now(), comments:[] },
+          { title:'¿Qué motor usan para sus proyectos indie?', author:'DevAlex', category:'videojuegos', content:'Estoy comenzando un prototipo 2D, ¿recomiendan Unity o Godot?', image:'', link:'', createdAt:Date.now()-86400000, comments:[] },
+          { title:'Películas indie para ver este fin de semana', author:'CineFan', category:'cine', content:'Dejo una lista rápida: The Silent Frame, Parallel Roads, Before the Rain.', image:'', link:'', createdAt:Date.now()-172800000, comments:[] }
+        ];
+        saveTopics(demo);
+        renderTopics();
+      }
+    })();
+
+  </script>
+</body>
+</html>

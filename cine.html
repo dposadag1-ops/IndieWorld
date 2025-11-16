@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cine Independiente | IndieWorld</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+    .hero {
+      background: url('https://images.unsplash.com/photo-1517602302552-471fe67acf66?auto=format&fit=crop&w=1350&q=80') center/cover;
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: bold;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+    }
+    .card img {
+      height: 200px;
+      object-fit: cover;
+    }
+    iframe {
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">IndieWorld</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="noticias.html">Noticias</a></li>
+          <li class="nav-item"><a class="nav-link" href="analisis.html">Análisis</a></li>
+          <li class="nav-item"><a class="nav-link" href="novedades.html">Novedades</a></li>
+          <li class="nav-item"><a class="nav-link" href="trivias.html">Trivias</a></li>
+          <li class="nav-item"><a class="nav-link" href="foros.html">Foros</a></li>
+          <li class="nav-item"><a class="nav-link" href="acercade.html">Acerca de</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Cine Independiente</h1>
+    <p>Historias auténticas contadas desde la libertad creativa</p>
+  </section>
+
+  <!-- NOTICIAS -->
+  <section class="container my-5">
+    <h2 class="text-center mb-4">Noticias Recientes</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <img src="https://images.unsplash.com/photo-1505685296765-3a2736de412f?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Festival de cine indie">
+          <div class="card-body">
+            <h5 class="card-title">Festival Indie Film Awards 2025</h5>
+            <p class="card-text">Las producciones más innovadoras del cine independiente son premiadas en una edición récord.</p>
+            <a href="#" class="btn btn-outline-danger">Leer más</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <img src="https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Director indie">
+          <div class="card-body">
+            <h5 class="card-title">Directores jóvenes que marcan tendencia</h5>
+            <p class="card-text">Una nueva generación de cineastas redefine lo que significa el cine independiente.</p>
+            <a href="#" class="btn btn-outline-danger">Leer más</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <img src="https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Película indie">
+          <div class="card-body">
+            <h5 class="card-title">Películas imperdibles del 2025</h5>
+            <p class="card-text">Selección de las obras más destacadas del año en el panorama indie internacional.</p>
+            <a href="#" class="btn btn-outline-danger">Leer más</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PELÍCULAS DESTACADAS -->
+  <section class="container my-5">
+    <h2 class="text-center mb-4">Películas Recomendadas</h2>
+    <ul class="list-group list-group-flush">
+      <li class="list-group-item"> Lady Bird (2017)</li>
+      <li class="list-group-item"> The Lighthouse (2019)</li>
+      <li class="list-group-item"> Moonlight (2016)</li>
+      <li class="list-group-item"> Sound of Metal (2020)</li>
+      <li class="list-group-item"> Everything Everywhere All at Once (2022)</li>
+    </ul>
+  </section>
+
+  <!-- TRAILERS -->
+  <section class="container my-5">
+    <h2 class="text-center mb-4">Tráilers Destacados</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <iframe width="100%" height="215" src="https://www.youtube.com/embed/NkwJ-g0iJ6w" allowfullscreen></iframe>
+      </div>
+      <div class="col-md-4">
+        <iframe width="100%" height="215" src="https://www.youtube.com/embed/5PSNL1qE6VY" allowfullscreen></iframe>
+      </div>
+      <div class="col-md-4">
+        <iframe width="100%" height="215" src="https://www.youtube.com/embed/aW_or6tzxQU" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-dark text-white text-center py-4 mt-5">
+    <p>&copy; 2025 IndieWorld | Desarrollado por Ever Palomo y Diego Posada</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
